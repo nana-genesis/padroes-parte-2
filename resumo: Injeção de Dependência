@@ -1,0 +1,98 @@
+# Injeção de Dependência (Dependency Injection)
+
+## O que é?
+ é um padrão de projeto onde uma classe não cria seus próprios objetos que ela precisa para funcionar. Em vez disso, esses objetos são "injetados" de fora, por outra classe.
+
+## Como funciona?
+Imagine que um Carro precisa de um Motor. Sem injeção de dependência, o Carro criaria o Motor dentro dele mesmo:
+
+java
+public class Carro {
+    private Motor motor = new Motor(); // Criando dentro da classe
+}
+
+
+Com injeção de dependência, o Motor é recebido de fora:
+
+java
+public class Carro {
+    private Motor motor;
+    
+    public Carro(Motor motor) { // Motor injetado pelo construtor
+        this.motor = motor;
+    }
+}
+
+## Tipos de Injeção de Dependência
+
+1. Injeção por Construtor: As dependências são passadas no construtor
+2. Injeção por Setter: As dependências são passadas por métodos set
+3. Injeção por Interface: Usando uma interface para injetar
+
+## Vantagens
+
+- Código mais solto(baixo acoplamento)
+- Mais fácil de testar(posso usar motores falsos para teste)
+- Mais fácil de trocar implementações
+- Código mais limpo e organizado
+
+## Injeção de Dependência com Spring
+
+O Spring Framework é um framework Java que implementa injeção de dependência automaticamente usando anotações:
+
+java
+@Component
+public class Carro {
+    
+    @Autowired  // Spring injeta automaticamente
+    private Motor motor;
+}
+
+
+### Anotações principais do Spring:
+
+- `@Component` - Marca uma classe como gerenciada pelo Spring
+- `@Autowired` - Spring injeta a dependência automaticamente
+- `@Service` - Para classes de serviço
+- `@Repository` - Para classes de acesso a dados
+- `@Controller` - Para controladores web
+
+## Exemplo prático:
+
+Sem injeção de dependência:
+java
+public class PedidoService {
+    private EmailService email = new EmailService(); // Acoplado
+    private PedidoDAO dao = new PedidoDAO(); // Acoplado
+    
+    public void processar() {
+        // código
+    }
+}
+
+
+Com injeção de dependência:
+java
+@Service
+public class PedidoService {
+    
+    @Autowired
+    private EmailService email; // Spring injeta
+    
+    @Autowired
+    private PedidoDAO dao; // Spring injeta
+    
+    public void processar() {
+        // código
+    }
+}
+
+Injeção de dependência é como pedir um entregador em vez de ir buscar a pizza você mesmo. Você não precisa saber como a pizza foi feita, só recebe ela pronta. Isso deixa seu código mais flexível, fácil de testar e de dar manutenção.
+
+O Spring faz todo o trabalho pesado: ele gerencia os objetos e os injeta automaticamente onde precisam.
+
+## Referências
+
+- Pesquisa sobre Dependency Injection
+- Documentação do Spring Framework
+- Material das aulas da EBAC
